@@ -240,5 +240,15 @@ def indicators():
 ```
 ## Tick
 The tick is what is processed every tick. In simulation it is called for each candle sequentially. In live its is called every time coinbase has a new tick for the allowed time period. The only thing you do in a tick is return any TradeOrder's you wish to, or empty array [] if none. You have access to all variables listed above. You can also modify some of them if you want to override the defaults like maker's fee, if coinbase updates it. The general flow is pull your indicators with calcinds[myindicator] and return [TradeOrder()] to execute an order. you can check if realposition == 0 to see that you have no current contracts and want to place an entry order, or see if it is > or < 0 for exit conditions. If you want to modify open position you can with for order in list(pendingpositions): 
-
-                                                                                                                         
+```
+TradeOrder(                                                                                                                                     
+      tradetype        = TradeType.Buy,   # required — Buy, Sell, Exit                               
+      amount           = 0.0,             # notional USD for entries, contracts for exits (0 = auto-size)                                         
+      limitprice       = 0.0,             # limit fill price (0 = market order)                                                                   
+      stopprice        = 0.0,             # stop price for bracket orders                                                                         
+      limittrailpercent = 0.0,            # trailing % for limit (e.g. 0.03 = 3%)                                                                 
+      stoptrailpercent  = 0.0,            # trailing % for stop (not currently used)                                                              
+      ordertype        = OrderType.NoOrder, # usually leave as NoOrder, engine sets it
+      fee              = 0.0,             # usually leave as 0, engine handles fees                                                               
+  )                        
+```                                                                                                                         
