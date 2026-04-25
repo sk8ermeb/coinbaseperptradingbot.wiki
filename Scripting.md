@@ -1,3 +1,4 @@
+![Alt text](https://github.com/user-attachments/assets/53f0838f-43a6-43f8-a8e6-2fb6f3f3fee0)
 A script has 3 parts
 1. Built in variables
 1. Indicators
