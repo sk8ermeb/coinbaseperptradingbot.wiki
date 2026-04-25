@@ -3,7 +3,7 @@ Welcome to the coinbaseperptradingbot wiki! See the table of contents for comple
 
 This is a web based tool that allows the user to build out their own trading algorithms in code, backtest, then run it live. 
 # # Table Of Contents
-1. Setup/Requirements
+1. [Setup/Requirements](Setup-Requirements)
 1. Perpetuals Trading
 1. Scripting
 1. Back Testing
