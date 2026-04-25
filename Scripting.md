@@ -134,7 +134,7 @@ def tick():
 ```
 ## Variables
                                         
-== Market Data Arrays ==                                                                                                                        
+  == Market Data Arrays ==                                                                                                                        
   (numpy arrays, last 300 candles)
                                                                                                                                                   
   | Variable | Description |                                
@@ -217,4 +217,21 @@ def tick():
   | <code>indicators()</code> | Called once per candle before tick(). Return a dict of named arrays e.g. {'sma20': talib.SMA(closes, 20)}. Results
    appear in calcinds and on the chart. |                                                                                                         
   | <code>tick()</code> | Called once per candle. Must return a list of TradeOrder objects (return [] to do nothing). |
+
+## Indicators
+The indicator function is only ran once in simulation. It is ran on the last candle with the entire history, then during simulation tick is called for each candle and the program intelligently pulls the relevant indicator data out up to that candle so if you call [-1] on any array you get the current value of that indicator. You program has access to tallib (a popular library for standard trading indicator calculations, and numpy to make array code simpler. A general rule of thumb is anything that can be calculated only once should go in indicators to make your simulation as quick as possible. It's not required for you to define indicators in your script but any decent strategy would have it. 
+
+```
+def indicators():
+    ma_s = talib.SMA(closes, timeperiod=24)
+    ma_l = talib.SMA(closes, timeperiod=24*7)
+    return {
+        'ma_short': (ma_s,),
+        'ma_long':  (ma_l,),
+    }
+```
+The above example is a complete definition of an indicator. if your time period is hourly we have a 1 day moving average and a 7 day moving average. the ma_short and the ma_long is how they would be referenced in teh tick and how they will show up on the chart. Some ta_lib function return a tuple. 
+## Tick
+
+
                                                                                                                          
