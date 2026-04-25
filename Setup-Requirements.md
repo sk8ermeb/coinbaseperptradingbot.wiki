@@ -68,4 +68,5 @@ If you encounter any problems with the setup script you can do everything manual
 
 ## Run
 Open up any browser on the same machine and type in the ip and port in the config file, `127.0.0.1:8080` by default. Other computer on the network can access the same thing if you changed you ip 0.0.0.0 then you need to type in the ip of the computer its running on
-
+## Coinbase Credentials
+You need to create your secret key for API trading on coinbase and enter it in the settings tab for it to be able to retrieve data or execute orders
