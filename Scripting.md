@@ -133,6 +133,11 @@ def tick():
     return orders
 ```
 ## Variables
+The variables you should define in your script are
+* pair = "btc"
+* granularity = "ONE_HOUR"
+* leverage = 3          # Lower than max — mean reversion can be underwater a while
+* maxpositions = 1      #This strategy only allows for 1 position at a time. 
                                         
   == Market Data Arrays ==                                                                                                                        
   (numpy arrays, last 300 candles)
