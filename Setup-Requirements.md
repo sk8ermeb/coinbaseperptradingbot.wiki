@@ -7,6 +7,7 @@ git clone https://github.com/sk8ermeb/coinbaseperptradingbot
 sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
 sudo apt install python3.13
+sudo apt install python3.13-venv
 sudo curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.13
 ./setup.sh
 ```
