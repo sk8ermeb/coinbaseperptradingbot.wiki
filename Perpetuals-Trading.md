@@ -15,4 +15,44 @@ So if you have:
 Then you have
 * (5k+500) * 10 = $55k in available margin to trade
 * (5k+3k+500) = $8,500 in total equity if you wanted to withdraw everything to your bank account
-* (5k+3k+500)*10 = $85,000 in notional exposure or the max you position you could have
+* (5k+3k+500)*10 = $85,000 in notional exposure or the max you position you could have.
+
+In this program it sets the max notational exposure to 0.99 of the value to avoid a margin call on the edge
+
+The danger in maximum leverage or increasing your position on unrealized PnL having an over leveraged account is the increase risk of forced liquidation from coinbase
+
+## Margin Call
+Coinbase does force liquidation well above account zero-ing out. The liquidation equation is a bit confusing though it seems simple at first. Liquidation triggers when:                                                                                                                      
+                                                                                                                                                 * Unrealized Loss ≥ 80% of Initial Margin 
+* Initial Margin = Notional / Leverage (e.g. $100,000 notional at 10x = $10,000 margin)                                                         
+* Maintenance Margin = Initial Margin × 20%
+* Liquidation Price (Long) = Entry Price × (1 - 0.8 / Leverage)                                                                                 
+* Liquidation Price (Short) = Entry Price × (1 + 0.8 / Leverage)                                                                                
+   
+So at 10x leverage:                                                                                                                             
+* Long liquidates at 8% below entry (0.8/10)              
+* Short liquidates at 8% above entry                                                                                                            
+                                      
+At 3x leverage:                                                                                                                                 
+* Long liquidates at 26.7% below entry (0.8/3)                                                                                                  
+* Short liquidates at 26.7% above entry 
+
+Coming up with the liquidation prices assuming your entry was 100% of your available margin 
+* Long position:                                                                                                                                  
+* Liquidation Price = Entry Price × (1 - 0.8 / Leverage)
+                                                                                                                                                  
+* Short position:                                           
+* Liquidation Price = Entry Price × (1 + 0.8 / Leverage)
+
+* Example — Long at $90,000 with 10x leverage:
+* 90,000 × (1 - 0.8/10) = 90,000 × 0.92 = $82,800
+
+* Example — Short at $90,000 with 3x leverage:                                                                                                    
+* 90,000 × (1 + 0.8/3) = 90,000 × 1.267 = $114,000
+                                                                                                                                                  
+However, in cross-margin (which Coinbase INTX uses), it's slightly more complex because your unrealized PnL on other positions and your free
+  USDC also act as a buffer. The true liquidation price depends on your total account equity, not just the margin on that one position.           
+                                                                                                                                       
+  If you only have one position open and no free cash buffer, the simple formula above is accurate. But if you have extra free USDC sitting in the
+   account, your actual liquidation price will be more favorable than the formula suggests — that extra cash absorbs losses and pushes the        
+  liquidation price further away.
