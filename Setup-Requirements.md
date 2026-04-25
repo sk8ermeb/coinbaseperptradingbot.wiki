@@ -66,3 +66,6 @@ If you encounter any problems with the setup script you can do everything manual
 1. Run the web server
 `python server/run.py`
 
+## Run
+Open up any browser on the same machine and type in the ip and port in the config file, `127.0.0.1:8080` by default. Other computer on the network can access the same thing if you changed you ip 0.0.0.0 then you need to type in the ip of the computer its running on
+
