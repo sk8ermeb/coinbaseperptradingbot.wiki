@@ -1,6 +1,14 @@
 ## Requirements
 Python 3.13.X available from the command line is the only requirement. So you must be able to run python3.13 --version or python --version and see that 3.13 is available. If you have multiple version's available just make sure python3.13 is also there in your command line. There is only one command required to run/install the program each time
 ### Linux/MacOS
+**Ubuntu**
+```
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.13
+sudo curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.13
+```
+now python3.13 and pip is available on teh command line
 `./setup.sh`
 ### Windows
 For windows you must also additionally have git installed a your system to run the linux pash script and python 3.13 must still be in your path. One you do open up git bash and run the same command 
