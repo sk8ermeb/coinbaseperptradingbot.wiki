@@ -9,4 +9,6 @@ There are four kinds of events you can toggle
 1. Fill Events: Anytime the simulation has filled a pending order, or any time your actual position has changed.
 1. Cancel Events: any time you or the system have to initiate a cancel 
 ### Chart
-The system will automatically decide if an indicator belongs overlayed on the candles or if it belongs on its own axis. There is only one additional axis allows so all other not on the candles will be below on the second axis. You can track your real time marg
+The system will automatically decide if an indicator belongs overlayed on the candles or if it belongs on its own axis. There is only one additional axis allows so all other not on the candles will be below on the second axis. You can track your real time total equity of open positions as you move your mouse over the chart. Any candle you highlight will show you all events that occurred and their data. If you carefully move your mouse off the chart on that candle that candle's data will remain. A bit clunky but not sure how else to do it. 
+### Data
+There is a detailed simlog that is a complete debugging of everything that happened. Additionally you can call simlog('mytext') to insert additional debugging information for yourself. Final trading stats are on the right. 
