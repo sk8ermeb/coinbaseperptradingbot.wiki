@@ -1,0 +1,11 @@
+# # Description
+Welcome to the coinbaseperptradingbot wiki! See the table of contents for complete documentation on this coding project. I am just building this for myself and is just for educational purposes only.
+
+This is a web based tool that allows the user to build out their own trading algorithms in code, backtest, then run it live. 
+# # Table Of Contents
+1. Setup/Requirements
+1. Perpetuals Trading
+1. Scripting
+1. Back Testing
+1. Live Trading
+ 
