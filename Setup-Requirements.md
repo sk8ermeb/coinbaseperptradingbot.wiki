@@ -3,13 +3,15 @@ Python 3.13.X available from the command line is the only requirement. So you mu
 ### Linux/MacOS
 **Ubuntu**
 ```
+git clone https://github.com/sk8ermeb/coinbaseperptradingbot
 sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
 sudo apt install python3.13
 sudo curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.13
+./setup.sh
 ```
 now python3.13 and pip is available on teh command line
-`./setup.sh`
+
 ### Windows
 For windows you must also additionally have git installed a your system to run the linux pash script and python 3.13 must still be in your path. One you do open up git bash and run the same command 
 `./setup.sh`
