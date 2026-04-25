@@ -1,0 +1,1 @@
+This program is ready for its first test. I haven't tested the live trading myself yet. I will update this when I do. Hopefully I don't loose too much money :-)
