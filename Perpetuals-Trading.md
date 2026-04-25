@@ -90,7 +90,9 @@ This is the only tricky part because this is abstracted completely sense it is n
 Let's say BTC is at $100,000 and you want to buy on a pullback, but you also want the target to follow the market up if it keeps rising before you get filled.                 
                                                                                                                                                   
 You place:
+```
 TradeOrder(tradetype=TradeType.Buy, limitprice=98000, limittrailpercent=0.03)                                                                   
+```
 
 This means: "buy at $98,000, but if price rises, trail my buy target up staying 3% below market."    
 
