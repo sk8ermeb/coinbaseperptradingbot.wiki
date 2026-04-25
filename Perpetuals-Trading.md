@@ -75,5 +75,15 @@ When creating an order type you usually just set either the limit price or the s
 * create an order with a trailing limit or stop percent it will create the order when the trigger happens and update the limit and stop percentages as necessary, be cancelling and creating a new limit/stop/bracket order. 
 * limit always refers to the direction that is profitable no matter if buy/sell/entry/exit
 * stop always refers to the direction of a loss no matter if buy/sell/entry/exit
-
+```
+  # Market order (auto-sized)                                                                                                                     
+  TradeOrder(tradetype=TradeType.Buy)                                                                                                             
+   
+  # Limit entry                                                                                                                                   
+  TradeOrder(tradetype=TradeType.Sell, limitprice=close * 1.02)
+                                                                                                                                                  
+  # Bracket exit with trailing limit                                                                                                              
+  TradeOrder(tradetype=TradeType.Exit, limitprice=close * 1.05, stopprice=close * 0.93, limittrailpercent=0.02)             
+```
 ### Limit Trail Percent
+This is the only tricky part because this is abstracted completely sense it is not available on coinbase at all. If you set a limittrailpercent on a buy order 
