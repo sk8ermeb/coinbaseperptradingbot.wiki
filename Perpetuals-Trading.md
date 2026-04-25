@@ -46,3 +46,9 @@ Coming up with the liquidation prices assuming your entry was 100% of your avail
 However, in cross-margin (which Coinbase INTX uses), it's slightly more complex because your unrealized PnL on other positions and your free USDC also act as a buffer. The true liquidation price depends on your total account equity, not just the margin on that one position.           
                                                                                                                                        
 If you only have one position open and no free cash buffer, the simple formula above is accurate. But if you have extra free USDC sitting in the account, your actual liquidation price will be more favorable than the formula suggests — that extra cash absorbs losses and pushes the liquidation price further away.
+
+## Coinbase Fees
+There are two types of fees, maker and taker. The maker's fees are lower (and as of writing this they are free!). The reason is that makers fees add to the liquidity on the market and help coinbase grow. Takers fees are 0.3% and consume liquidity on the market place. Taker's fee happen when you execute a market order, or execute a limit/stop order that is within current market price (essentially turning it into a market order). For example you will pay takers fee on all market orders and if the current price of bitcoin is 100k and you set a limit long for 102k it will execute immediately and be treated as a market order. 
+
+This program is design to allow you to write an algorithm where all transactions are maker's fees. Of course it will keep track of all fees paid in its 
+
