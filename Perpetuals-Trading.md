@@ -86,4 +86,18 @@ When creating an order type you usually just set either the limit price or the s
   TradeOrder(tradetype=TradeType.Exit, limitprice=close * 1.05, stopprice=close * 0.93, limittrailpercent=0.02)             
 ```
 ### Limit Trail Percent
-This is the only tricky part because this is abstracted completely sense it is not available on coinbase at all. If you set a limittrailpercent on a buy order 
+This is the only tricky part because this is abstracted completely sense it is not available on coinbase at all. If you set a limittrailpercent on a buy order as the market moves up the limit price moves up and follows the tip by the limit trail percent
+Let's say BTC is at $100,000 and you want to buy on a pullback, but you also want the target to follow the market up if it keeps rising before you get filled.                 
+                                                                                                                                                  
+You place:
+```
+  TradeOrder(tradetype=TradeType.Buy, limitprice=98000, limittrailpercent=0.03)                                                                   ```
+
+This means: "buy at $98,000, but if price rises, trail my buy target up staying 3% below market."    
+
+  | Scenario | Price (close) | Limit Price | What Happened |                                                                                      
+  |----------|--------------|-------------|---------------| 
+  | Order placed | $100,000 | $98,000 | Limit set at $98K |                                                                                       
+  | Price rises | $102,000 | $98,940 | Trail kicks in: 102K × 0.97 = 98,940 |                                                                     
+  | Price rises | $105,000 | $101,850 | Trail updates: 105K × 0.97 = 101,850 |                                                                    
+  | Price drops | $105,000 | $101,850 | Low hits $101,850 → **FILLED** |              
