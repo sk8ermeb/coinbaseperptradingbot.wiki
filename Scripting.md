@@ -230,7 +230,16 @@ def indicators():
         'ma_long':  (ma_l,),
     }
 ```
-The above example is a complete definition of an indicator. if your time period is hourly we have a 1 day moving average and a 7 day moving average. the ma_short and the ma_long is how they would be referenced in teh tick and how they will show up on the chart. Some ta_lib function return a tuple. 
+The above example is a complete definition of an indicator. if your time period is hourly we have a 1 day moving average and a 7 day moving average. the ma_short and the ma_long is how they would be referenced in teh tick and how they will show up on the chart. Some ta_lib function return a tuple. You can simply assign each of the tuples to their own indicators. For example
+```
+def indicators():                                                                                                                               
+      upper, middle, lower = talib.BBANDS(closes, timeperiod=20, nbdevup=2, nbdevdn=2)
+      return {                                                                                                                                    
+          'bb_upper': upper,                                
+          'bb_middle': middle,                                                                                                                    
+          'bb_lower': lower        
+       }
+```
 ## Tick
 
 
