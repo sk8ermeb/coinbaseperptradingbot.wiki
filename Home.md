@@ -6,6 +6,6 @@ This is a web based tool that allows the user to build out their own trading alg
 1. [Setup/Requirements](Setup-Requirements)
 1. [Perpetuals Trading](Perpetuals-Trading)
 1. [Scripting](Scripting)
-1. Back Testing
+1. [Back Testing](Back-Testing)
 1. Live Trading
  
