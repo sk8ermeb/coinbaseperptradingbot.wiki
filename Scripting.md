@@ -251,4 +251,32 @@ TradeOrder(
       ordertype        = OrderType.NoOrder, # usually leave as NoOrder, engine sets it
       fee              = 0.0,             # usually leave as 0, engine handles fees                                                               
   )                        
-```                                                                                                                         
+```
+```
+def tick():
+    upper = calcinds['bb_upper']
+    middle = calcinds['bb_middle']
+    lower = calcinds['bb_lower']
+    # Example Entry: buy when price touches lower band, sell when it touches upper 
+    if realposition == 0:                                                                     
+        if close <= lower[-1]:
+            return [TradeOrder(tradetype=TradeType.Buy)]                                                                                            
+        if close >= upper[-1]:                                
+            return [TradeOrder(tradetype=TradeType.Sell)]                                                                                           
+    return []  
+    # Example Exit. 
+    if realposition > 0 and not pendingpositions:                                                                                             
+        return [TradeOrder(                                                                                                                   
+            TradeType.Exit,                                                                                                                   
+            stopprice  = costbasis * 0.9,                                                 
+            limitprice = costbasis * 1.05,                                                 
+            limittrailpercent = 1.01                                                         
+        )] 
+    if realposition < 0 and not pendingpositions:         
+        return [TradeOrder(
+            TradeType.Exit,
+            stopprice         = costbasis * 1.1,                                              
+            limitprice        = costbasis * 0.95,  
+            limittrailpercent = 0.99                                           
+        )]                                   
+```              
