@@ -156,7 +156,6 @@ def tick():
   | <code>volume</code> | Current candle volume |
   | <code>time</code> | Current candle Unix timestamp (seconds) |
   | <code>candle</code> | Current candle as a dict with all the above fields |
-  | <code>N</code> | Current index within the history window (0 to historysize-1) |
                                                                                                                                                   
   == Indicators ==
                                                                                                                                                   
@@ -179,8 +178,7 @@ def tick():
   | Variable | Default | Description |
   |----------|---------|-------------|
   | <code>pair</code> | 'btc' | Which market to trade, e.g. 'btc' → BTC-PERP-INTX |
-  | <code>granularity</code> | 'ONE_HOUR' | Candle size: ONE_MINUTE, FIVE_MINUTE, FIFTEEN_MINUTE, THIRTY_MINUTE, ONE_HOUR, TWO_HOUR, SIX_HOUR,    
-  ONE_DAY |                                                                                                                                       
+  | <code>granularity</code> | 'ONE_HOUR' | Candle size: ONE_MINUTE, FIVE_MINUTE, FIFTEEN_MINUTE, THIRTY_MINUTE, ONE_HOUR, TWO_HOUR, SIX_HOUR, ONE_DAY |                                                                                                                                       
   | <code>leverage</code> | 10 | Leverage multiplier (1–10) |                                                                                     
   | <code>maxpositions</code> | 1 | Max simultaneous pending orders |                                                                             
   | <code>makerfee</code> | 0.0000 | Maker fee rate (0% promotional) |
@@ -241,6 +239,6 @@ def indicators():
        }
 ```
 ## Tick
-
+The tick is what is processed every tick. In simulation it is called for each candle sequentially. In live its is called every time coinbase has a new tick for the allowed time period. The only thing you do in a tick is return any TradeOrder's you wish to, or empty array [] if none. You have access to all variables listed above. You can also modify some of them if you want to override the defaults like maker's fee, if coinbase updates it. The general flow is pull your indicators with calcinds[myindicator] and return [TradeOrder()] to execute an order. you can check if realposition == 0 to see that you have no current contracts and want to place an entry order, or see if it is > or < 0 for exit conditions. If you want to modify open position you can with for order in list(pendingpositions): 
 
                                                                                                                          
