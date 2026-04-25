@@ -59,3 +59,21 @@ Example — Buy (long) $10,000 notional at 10x leverage:
                                                             
 The fee comes out of your free USDC balance, not your margin. 
 
+## Trade Types
+Coinbase has the following trade types (not this program)
+* Market
+* Limit
+* Stop
+* Bracket (basically limit+stop)
+
+When creating an order type you usually just set either the limit price or the stop price and the program does the rest. If in this app you
+* Create any order that would execute immediately it will create a market order on live trading. 
+* Create an order with just a limit value it will create a limit order on coinbase
+* create an order with just stop it will create a stop order on coinbase
+* create an order with limit and stop it will create a bracket order on coinbase
+* create an order with limit or stop prices outside the allowed bounds on coinbase it will create an internal order and track it each tick to see if it can be created on coinbase
+* create an order with a trailing limit or stop percent it will create the order when the trigger happens and update the limit and stop percentages as necessary, be cancelling and creating a new limit/stop/bracket order. 
+* limit always refers to the direction that is profitable no matter if buy/sell/entry/exit
+* stop always refers to the direction of a loss no matter if buy/sell/entry/exit
+
+### Limit Trail Percent
