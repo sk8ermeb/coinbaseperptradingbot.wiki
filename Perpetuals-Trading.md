@@ -38,7 +38,8 @@ At 3x leverage:
 * Short liquidates at 26.7% above entry 
 
 Coming up with the liquidation prices assuming your entry was 100% of your available margin 
-* Long position: Liquidation Price = Entry Price × (1 - 0.8 / Leverage)                                                                                                                                                 * Short position: Liquidation Price = Entry Price × (1 + 0.8 / Leverage)
+* Long position: Liquidation Price = Entry Price × (1 - 0.8 / Leverage)
+* Short position: Liquidation Price = Entry Price × (1 + 0.8 / Leverage)
 * Example — Long at $90,000 with 10x leverage: 90,000 × (1 - 0.8/10) = 90,000 × 0.92 = $82,800
 * Example — Short at $90,000 with 3x leverage: 90,000 × (1 + 0.8/3) = 90,000 × 1.267 = $114,000
                                                                                                                                                   
