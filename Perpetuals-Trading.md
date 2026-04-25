@@ -86,8 +86,9 @@ When creating an order type you usually just set either the limit price or the s
   TradeOrder(tradetype=TradeType.Exit, limitprice=close * 1.05, stopprice=close * 0.93, limittrailpercent=0.02)             
 ```
 ### Limit Trail Percent
-This is the only tricky part because this is abstracted completely sense it is not available on coinbase at all. If you set a limittrailpercent on a buy order as the market moves up the limit price moves up and follows the tip by the limit trail percent
-Let's say BTC is at $100,000 and you want to buy on a pullback, but you also want the target to follow the market up if it keeps rising before you get filled.                 
+This is the only tricky part because this is abstracted completely sense it is not available on coinbase at all. 
+### Entry Example
+If you set a limittrailpercent on a buy order as the market moves up the limit price moves up and follows the tip by the limit trail percent Let's say BTC is at $100,000 and you want to buy on a pullback, but you also want the target to follow the market up if it keeps rising before you get filled.                 
                                                                                                                                                   
 You place:
 ```
@@ -102,3 +103,30 @@ This means: "buy at $98,000, but if price rises, trail my buy target up staying 
   | Price rises | $102,000 | $98,940 | Trail kicks in: 102K × 0.97 = 98,940 | 
   | Price rises | $105,000 | $101,850 | Trail updates: 105K × 0.97 = 101,850 |  
   | Price drops | $105,000 | $101,850 | Low hits $101,850 → **FILLED** | 
+
+### Exit Example
+You're long BTC entered at $100,000, and you place:                                                                                       
+                                         
+  TradeOrder(tradetype=TradeType.Exit, limitprice=105000, stopprice=93000, limittrailpercent=0.03)                                                
+                                                                                                                                                  
+  This means: "don't start trailing until price hits $105,000 (5% profit), then trail a stop 3% below the peak. Hard stop at $93,000 if it never  
+  activates."                                                                                                                                     
+                                                                                                                                                  
+  ---                                                       
+  Scenario — price rallies, activates, then pulls back:
+
+  | Phase | Price (close) | Trailing Stop | What Happened |
+  |-------|--------------|---------------|---------------|
+  | Holding | $101,000 | inactive | Below $105K activation, hard stop at $93K |
+  | Holding | $103,000 | inactive | Still below activation |                                                                                      
+  | Activates | $105,000 | $101,850 | Hit $105K — trail activates, stop = 105K × 0.97 |
+  | Rallying | $108,000 | $104,760 | New peak, stop trails up: 108K × 0.97 |                                                                      
+  | Rallying | $112,000 | $108,640 | New peak, stop trails up: 112K × 0.97 |                                                                      
+  | Pullback | $110,000 | $108,640 | Price drops but stop doesn't move down |                                                                     
+  | Pullback | $108,500 | $108,640 | Low hits $108,640 → **FILLED, position closed** |                                                            
+                                                                                                                                                  
+  ---                                                                                                                                             
+  You entered at $100,000 and exited at $108,640 — an 8.64% gain — even though price peaked at $112,000. The trail captured most of the move      
+  without needing to predict the exact top.                                                                                                       
+                                           
+  If price had never reached $105,000, the hard stop at $93,000 would have been the exit instead.  
