@@ -48,7 +48,14 @@ However, in cross-margin (which Coinbase INTX uses), it's slightly more complex 
 If you only have one position open and no free cash buffer, the simple formula above is accurate. But if you have extra free USDC sitting in the account, your actual liquidation price will be more favorable than the formula suggests — that extra cash absorbs losses and pushes the liquidation price further away.
 
 ## Coinbase Fees
-There are two types of fees, maker and taker. The maker's fees are lower (and as of writing this they are free!). The reason is that makers fees add to the liquidity on the market and help coinbase grow. Takers fees are 0.3% and consume liquidity on the market place. Taker's fee happen when you execute a market order, or execute a limit/stop order that is within current market price (essentially turning it into a market order). For example you will pay takers fee on all market orders and if the current price of bitcoin is 100k and you set a limit long for 102k it will execute immediately and be treated as a market order. 
+There are two types of fees, maker and taker. The maker's fees are lower (and as of writing this they are free!). The reason is that makers fees add to the liquidity on the market and help coinbase grow. Takers fees are 0.03% and consume liquidity on the market place. Taker's fee happen when you execute a market order, or execute a limit/stop order that is within current market price (essentially turning it into a market order). For example you will pay takers fee on all market orders and if the current price of bitcoin is 100k and you set a limit long for 102k it will execute immediately and be treated as a market order. 
 
-This program is design to allow you to write an algorithm where all transactions are maker's fees. Of course it will keep track of all fees paid in its 
+This program is design to allow you to write an algorithm where all transactions are maker's fees. Of course it will keep track of all fees paid in its summary of the simulation. Of course with only historical candles it can't be exact recreation of if a limit or stop order would get converted because that can only be determined by real time market data. You also pay fees on the notational value of the contract nor your marginal level, so fees increase with margin. For example
+
+Example — Buy (long) $10,000 notional at 10x leverage:                                                                                          
+  - Margin required = $1,000                                                                                                                      
+  - Notional = $10,000      
+  - Taker fee = $10,000 × 0.0003 = $3.00                                                                                                          
+                                                            
+The fee comes out of your free USDC balance, not your margin. 
 
