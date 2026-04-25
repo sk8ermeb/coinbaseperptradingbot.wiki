@@ -1,0 +1,2 @@
+## Buy/Sell
+In this program a Buy or a Sell only increase your position to a long or short respectively. In coinbase a buy simply moved your position from short to long and a sell moves it from long to short. So if you have 10k USD in margin available at 1x leverage you can "buy" 10k worth of long contracts and Enter long. You can then sell 20k worth of short contracts and in one transaction it will then exit your entire 10k worth of long and enter 10k worth of short. You will then pay trading fees on 20k even though your max margin is 10k. 
