@@ -133,4 +133,4 @@ You're long BTC entered at $100,000, and you place:
                                            
   If price had never reached $105,000, the hard stop at $93,000 would have been the exit instead.  
 
-This is how entering and exiting a long position works. There is also stoptrailpercent for the loss side. And if doing a sell contract everything works in reverse remember limit is always the profitable side and stop is always the lossy side. 
+This is how entering and exiting a long position works. If doing a sell contract everything works in reverse remember limit is always the profitable side and stop is always the lossy side. 
