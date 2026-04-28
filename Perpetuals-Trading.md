@@ -21,6 +21,8 @@ In this program it sets the max notational exposure to 0.99 of the value to avoi
 
 The danger in maximum leverage or increasing your position on unrealized PnL having an over leveraged account is the increase risk of forced liquidation from coinbase
 
+Coinbase US has recently received approval (April of 2026) to pull in international product IDs so you now have access to about 15 products. Unfortunately the API has not been updated to report the contract size and leverage for each product, so these have been hardcoded to match what is available on the site. If you put in a margin higher then the max you will get an error reported. currently bitcoins max leverage is 3.3x. This program has no way of taking into account the increase daily max leverage function until the API gets updated. 
+
 ## Margin Call
 Coinbase does force liquidation well above account zero-ing out. The liquidation equation is a bit confusing though it seems simple at first. Liquidation triggers when:                                                                                                                      
                                                                                                                                                  * Unrealized Loss ≥ 80% of Initial Margin 
