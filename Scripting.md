@@ -137,7 +137,7 @@ def tick():
 ```
 ## Variables
 The variables you should define in your script are
-* pair = "btc"
+* Product_ID = "BIP-20DEC30-CDE"
 * granularity = "ONE_HOUR"
 * leverage = 3          # Lower than max — mean reversion can be underwater a while
 * maxpositions = 1      #This strategy only allows for 1 position at a time. 
@@ -185,7 +185,7 @@ The variables you should define in your script are
                                                             
   | Variable | Default | Description |
   |----------|---------|-------------|
-  | <code>pair</code> | 'btc' | Which market to trade, e.g. 'btc' → BTC-PERP-INTX |
+  | <code>Product_ID</code> | 'BIP-20DEC30-CDE' | Which contracts to trade |
   | <code>granularity</code> | 'ONE_HOUR' | Candle size: ONE_MINUTE, FIVE_MINUTE, FIFTEEN_MINUTE, THIRTY_MINUTE, ONE_HOUR, TWO_HOUR, SIX_HOUR, ONE_DAY |                                                                                                                                       
   | <code>leverage</code> | 10 | Leverage multiplier (1–10) |                                                                                     
   | <code>maxpositions</code> | 1 | Max simultaneous pending orders |                                                                             
