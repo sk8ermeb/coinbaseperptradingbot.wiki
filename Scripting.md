@@ -1,4 +1,7 @@
-![Alt text](https://github.com/user-attachments/assets/53f0838f-43a6-43f8-a8e6-2fb6f3f3fee0)
+
+<img alt="Screenshot 2026-05-18 at 11 44 40 PM" src="https://github.com/user-attachments/assets/28191d43-5252-4a01-98f8-65273b98830d" />
+
+
 A script has 3 parts
 1. Built in variables
 1. Indicators
@@ -15,10 +18,9 @@ and example script would look like this:
 # Exits use a trailing stop that gives the position room to breathe.
 #
 
-pair = "btc"
+Product_ID = "BIP-20DEC30-CDE" # obtained from the get futures button on the top
 granularity = "ONE_HOUR"
 leverage = 3          # Lower than max — mean reversion can be underwater a while
-maxpositions = 1      #This strategy only allows for 1 position at a time. 
 
 # Strategy parameters (matching original defaults)
 MA_SHORT = 4          #4 hour sma
