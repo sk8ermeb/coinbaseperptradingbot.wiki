@@ -137,7 +137,9 @@ This is how entering and exiting a long position works. If doing a sell contract
 
 ## Product IDs
 The product IDs on coinable website are NOT the product IDs you actually are trading on. The US perpetual futures are not actually perpetuals, so for each crypto there are several products, typically 3 with different expirations. Each product ID has to be checked and queried to know what the minimum number of contracts are, the minimum contract increment, and minimum price increment. At the time of writing this, bitcoin is 1 contract min, 1 contract increment, and $5 USD increment. The system will take amounts, and prices and round to the nearest compatible version for that product ID in both back testing and live trading for consistency. However because they contract IDs are constantly changing, for backtesting coinbase provides the PERP-INTX product IDs. Those are read only for us based customers, so the system looks up the root crypto and backtests against the INTX product IDs because they have a long history of candles. This all happens automatically. You should pull up the products and copy your intended product ID. Pick whichever ones has a date the furthest in the futures. All these IDs are validated available to trade by your account in the US
-<img width="1470" height="956" alt="Screenshot 2026-05-18 at 11 25 53 PM" src="https://github.com/user-attachments/assets/a466e8f8-29b7-43bb-9d31-d96edf27fd87" />
-<img width="1461" height="457" alt="Screenshot 2026-05-18 at 11 26 06 PM" src="https://github.com/user-attachments/assets/edd0ea54-42ed-424a-86d8-9d8f021e51dc" />
+<img alt="Screenshot 2026-05-18 at 11 25 53 PM" src="https://github.com/user-attachments/assets/a466e8f8-29b7-43bb-9d31-d96edf27fd87" />
+<img alt="Screenshot 2026-05-18 at 11 36 14 PM" src="https://github.com/user-attachments/assets/304f5dcd-ca28-430e-9662-455e1caacdab" />
+<img alt="Screenshot 2026-05-18 at 11 26 40 PM" src="https://github.com/user-attachments/assets/c1bfccd4-d1ce-438b-ae04-f1abc580ffdf" />
+
 
 
