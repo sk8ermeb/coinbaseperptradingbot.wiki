@@ -3,7 +3,8 @@ To begin trading you simply have to select your algorithm and hit play. It will 
 
 Once you hit play it will revert to the tick granularity set in your trading algorithm. 
 
-<img alt="Trading Chart" src="https://github.com/user-attachments/assets/9e607eeb-1d5c-4fec-b372-e94ffc1082b5" />
+<img alt="Live Trading Screen" src="https://github.com/user-attachments/assets/5a62a86f-365f-45e9-8e8c-14b9cd7892de" />
+
 
 ## History
 The history tab will show you what happened in each tick() event, Just click on it and it will load up all the data for that tick. If you need to have certain debugging information to see why the live trading is behaving a certain way just include anything in your sim log and it will show up here
